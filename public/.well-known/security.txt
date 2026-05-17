@@ -1,0 +1,44 @@
+# Security Policy for HackMate
+
+Contact: security@hackmate.com
+Expires: 2027-05-11T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://hackmate.com/.well-known/security.txt
+
+# Security Policy
+Policy: https://hackmate.com/security-policy
+
+# Acknowledgments
+Acknowledgments: https://hackmate.com/security-acknowledgments
+
+# Encryption
+Encryption: https://keys.openpgp.org/search?q=security@hackmate.com
+
+# Hiring
+Hiring: https://hackmate.com/careers
+
+# Please report security vulnerabilities to security@hackmate.com
+# We appreciate responsible disclosure and will respond within 48 hours.
+# 
+# Scope:
+# - All subdomains of hackmate.com
+# - Mobile applications
+# - API endpoints
+#
+# Out of Scope:
+# - Social engineering attacks
+# - Physical attacks
+# - Denial of Service (DoS/DDoS)
+#
+# Safe Harbor:
+# We consider security research conducted under this policy to be:
+# - Authorized in accordance with the Computer Fraud and Abuse Act
+# - Exempt from DMCA
+# - Exempt from restrictions in our Terms of Service
+#
+# Reward Program:
+# We offer rewards for valid security vulnerabilities based on severity:
+# - Critical: $500-$2000
+# - High: $250-$500
+# - Medium: $100-$250
+# - Low: Recognition in acknowledgments

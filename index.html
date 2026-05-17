@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HackMate - Find Your Perfect Hackathon Team</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0a0a1a;
+        color: #e2e8f0;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      #particles-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 80px;
+        padding: 60px 0;
+      }
+
+      .hero-left {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      /* Mascot */
+      #mascot-container {
+        position: relative;
+        width: 320px;
+        height: 420px;
+      }
+
+      #mascot {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.2s ease;
+      }
+
+      .mascot-glow {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 200px;
+        height: 30px;
+        background: radial-gradient(ellipse, rgba(124, 58, 237, 0.4), transparent);
+        filter: blur(20px);
+        animation: glowPulse 3s ease-in-out infinite;
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          opacity: 0.4;
+          transform: translateX(-50%) scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: translateX(-50%) scale(1.1);
+        }
+      }
+
+      @keyframes floatY {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      .mascot-wrapper {
+        animation: floatY 3.5s ease-in-out infinite;
+      }
+
+      @keyframes headphonePulse {
+        0%,
+        100% {
+          opacity: 0.8;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Headline Animation */
+      .headline {
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
+
+      .headline-word {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s ease forwards;
+      }
+
+      .headline-word:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .headline-word:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .headline-word:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .headline-word:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .headline-word:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Typewriter */
+      .typewriter-container {
+        height: 40px;
+        margin-bottom: 24px;
+      }
+
+      .typewriter {
+        font-size: 24px;
+        font-weight: 500;
+        color: #06b6d4;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        height: 28px;
+        background: #06b6d4;
+        margin-left: 2px;
+        animation: blink 1s infinite;
+        vertical-align: middle;
+      }
+
+      @keyframes blink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* CTA Buttons */
+      .cta-buttons {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 40px;
+      }
+
+      .btn {
+        padding: 16px 32px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: #7c3aed;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 24px rgba(124, 58, 237, 0.6);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-secondary:hover {
+        border-color: #06b6d4;
+        color: #06b6d4;
+        box-shadow: 0 0 16px rgba(6, 182, 212, 0.3);
+      }
+
+      /* Stats */
+      .stats {
+        display: flex;
+        gap: 24px;
+        font-size: 18px;
+        color: #64748b;
+      }
+
+      .stat-number {
+        color: #f0abfc;
+        font-weight: 700;
+      }
+
+      /* Feature Cards */
+      .features {
+        padding: 120px 0;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 32px;
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover {
+        border-color: rgba(124, 58, 237, 0.6);
+        transform: translateY(-8px);
+      }
+
+      .feature-icon {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 24px;
+        transition: transform 0.3s ease;
+      }
+
+      .feature-card:hover .feature-icon {
+        transform: scale(1.2);
+      }
+
+      .feature-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #e2e8f0;
+      }
+
+      .feature-description {
+        font-size: 16px;
+        color: #64748b;
+        line-height: 1.6;
+      }
+
+      /* Countdown Widget */
+      .countdown-section {
+        background: #1e1040;
+        padding: 60px 0;
+        margin: 80px 0;
+      }
+
+      .countdown-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 40px;
+      }
+
+      .countdown-boxes {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+      }
+
+      .countdown-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 24px 32px;
+        backdrop-filter: blur(12px);
+        text-align: center;
+        min-width: 120px;
+      }
+
+      .countdown-number {
+        font-size: 48px;
+        font-weight: 800;
+        color: #f0abfc;
+        display: block;
+        transition: transform 0.3s ease;
+      }
+
+      .countdown-number.flip {
+        animation: flipNumber 0.6s ease;
+      }
+
+      @keyframes flipNumber {
+        0% {
+          transform: rotateX(0deg);
+        }
+        50% {
+          transform: rotateX(90deg);
+        }
+        100% {
+          transform: rotateX(0deg);
+        }
+      }
+
+      .countdown-label {
+        font-size: 14px;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 8px;
+      }
+
+      /* Bottom Bar */
+      .bottom-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 26, 0.95);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 20px 40px;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .hero {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .headline {
+          font-size: 48px;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .countdown-boxes {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 0 20px;
+        }
+
+        .headline {
+          font-size: 36px;
+        }
+
+        .typewriter {
+          font-size: 18px;
+        }
+
+        .cta-buttons {
+          flex-direction: column;
+        }
+
+        .stats {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        #mascot-container {
+          width: 240px;
+          height: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-left">
+          <div id="mascot-container">
+            <div class="mascot-glow"></div>
+            <div class="mascot-wrapper">
+              <svg id="mascot" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="eye-glow">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                    <feMerge>
+                      <feMergeNode in="coloredBlur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Legs -->
+                <rect x="70" y="220" width="24" height="40" rx="4" fill="#1A1A2E" />
+                <rect x="106" y="220" width="24" height="40" rx="4" fill="#1A1A2E" />
+
+                <!-- Sneakers -->
+                <rect x="68" y="255" width="28" height="12" rx="6" fill="#E2E8F0" />
+                <rect x="104" y="255" width="28" height="12" rx="6" fill="#E2E8F0" />
+
+                <!-- Hoodie Body -->
+                <rect x="60" y="140" width="80" height="85" rx="12" fill="#2D2D44" />
+
+                <!-- Front Pocket -->
+                <path
+                  d="M 80 200 Q 100 210 120 200"
+                  stroke="#1A1A2E"
+                  stroke-width="2"
+                  fill="none"
+                />
+                <ellipse cx="100" cy="205" rx="18" ry="8" fill="rgba(26,26,46,0.3)" />
+
+                <!-- HM Badge -->
+                <text
+                  x="100"
+                  y="170"
+                  font-family="Inter, sans-serif"
+                  font-size="10"
+                  font-weight="600"
+                  fill="#64748B"
+                  text-anchor="middle"
+                >
+                  HM
+                </text>
+
+                <!-- Arms -->
+                <rect x="40" y="150" width="18" height="50" rx="9" fill="#2D2D44" />
+                <rect x="142" y="150" width="18" height="50" rx="9" fill="#2D2D44" />
+
+                <!-- Head Group (rotates) -->
+                <g id="mascot-head">
+                  <!-- Hoodie Back -->
+                  <ellipse cx="100" cy="95" rx="55" ry="50" fill="#2D2D44" />
+
+                  <!-- Hoodie Sides -->
+                  <path d="M 50 70 Q 45 90 50 110 L 60 110 Q 55 90 60 70 Z" fill="#2D2D44" />
+                  <path d="M 150 70 Q 155 90 150 110 L 140 110 Q 145 90 140 70 Z" fill="#2D2D44" />
+
+                  <!-- Hoodie Peak -->
+                  <path
+                    d="M 85 30 L 100 20 L 115 30 Q 110 40 100 42 Q 90 40 85 30 Z"
+                    fill="#2D2D44"
+                  />
+
+                  <!-- Hoodie Edge Highlight -->
+                  <path d="M 50 70 Q 45 90 50 110" stroke="#3D3D5C" stroke-width="2" fill="none" />
+                  <path
+                    d="M 150 70 Q 155 90 150 110"
+                    stroke="#3D3D5C"
+                    stroke-width="2"
+                    fill="none"
+                  />
+
+                  <!-- Head -->
+                  <rect x="60" y="50" width="80" height="90" rx="40" fill="#1A1A2E" />
+
+                  <!-- Drawstrings -->
+                  <line x1="90" y1="135" x2="90" y2="155" stroke="#3D3D5C" stroke-width="2" />
+                  <line x1="110" y1="135" x2="110" y2="155" stroke="#3D3D5C" stroke-width="2" />
+                  <circle cx="90" cy="157" r="3" fill="#3D3D5C" />
+                  <circle cx="110" cy="157" r="3" fill="#3D3D5C" />
+
+                  <!-- Face Visor -->
+                  <rect x="70" y="70" width="60" height="35" rx="8" fill="#0D0D0D" />
+
+                  <!-- Eyes Container -->
+                  <g id="eyes-container">
+                    <!-- Left Eye -->
+                    <g id="left-eye-group">
+                      <rect
+                        id="left-eye"
+                        x="80"
+                        y="82"
+                        width="16"
+                        height="12"
+                        rx="3"
+                        fill="#7C3AED"
+                        filter="url(#eye-glow)"
+                      />
+                    </g>
+
+                    <!-- Right Eye -->
+                    <g id="right-eye-group">
+                      <rect
+                        id="right-eye"
+                        x="104"
+                        y="82"
+                        width="16"
+                        height="12"
+                        rx="3"
+                        fill="#7C3AED"
+                        filter="url(#eye-glow)"
+                      />
+                    </g>
+                  </g>
+
+                  <!-- Headphones -->
+                  <g id="headphones">
+                    <!-- Left Cup -->
+                    <circle cx="55" cy="75" r="12" fill="#06B6D4" />
+                    <circle cx="55" cy="75" r="8" fill="#0D0D0D" />
+
+                    <!-- Right Cup -->
+                    <circle cx="145" cy="75" r="12" fill="#06B6D4" />
+                    <circle cx="145" cy="75" r="8" fill="#0D0D0D" />
+
+                    <!-- Band -->
+                    <path
+                      d="M 55 63 Q 100 45 145 63"
+                      stroke="#444466"
+                      stroke-width="6"
+                      fill="none"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <h1 class="headline">
+            <span class="headline-word">Find</span>
+            <span class="headline-word">your</span>
+            <span class="headline-word">perfect</span>
+            <span class="headline-word">hackathon</span>
+            <span class="headline-word">team.</span>
+          </h1>
+
+          <div class="typewriter-container">
+            <span class="typewriter" id="typewriter"></span>
+            <span class="cursor"></span>
+          </div>
+
+          <div class="cta-buttons">
+            <button class="btn btn-primary">Browse Events</button>
+            <button class="btn btn-secondary">Find Teammates</button>
+          </div>
+
+          <div class="stats">
+            <span><span class="stat-number" id="stat-devs">0</span>+ Developers</span>
+            <span>·</span>
+            <span><span class="stat-number" id="stat-events">0</span>+ Events</span>
+            <span>·</span>
+            <span><span class="stat-number" id="stat-match">0</span>% Match Rate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature Cards -->
+      <section class="features">
+        <div class="features-grid">
+          <div class="feature-card">
+            <svg
+              class="feature-icon"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M32 8C20.954 8 12 16.954 12 28C12 39.046 20.954 48 32 48C43.046 48 52 39.046 52 28C52 16.954 43.046 8 32 8Z"
+                stroke="#7C3AED"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <circle cx="32" cy="28" r="4" fill="#F0ABFC" />
+              <path d="M32 28V56" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <h3 class="feature-title">Interactive Maps</h3>
+            <p class="feature-description">Discover hackathons near you, powered by Leaflet.</p>
+          </div>
+
+          <div class="feature-card">
+            <svg
+              class="feature-icon"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="32" cy="32" r="6" fill="#7C3AED" />
+              <circle cx="16" cy="16" r="4" fill="#06B6D4" />
+              <circle cx="48" cy="16" r="4" fill="#06B6D4" />
+              <circle cx="16" cy="48" r="4" fill="#06B6D4" />
+              <circle cx="48" cy="48" r="4" fill="#06B6D4" />
+              <line x1="32" y1="32" x2="16" y2="16" stroke="#F0ABFC" stroke-width="2" />
+              <line x1="32" y1="32" x2="48" y2="16" stroke="#F0ABFC" stroke-width="2" />
+              <line x1="32" y1="32" x2="16" y2="48" stroke="#F0ABFC" stroke-width="2" />
+              <line x1="32" y1="32" x2="48" y2="48" stroke="#F0ABFC" stroke-width="2" />
+            </svg>
+            <h3 class="feature-title">AI Matching</h3>
+            <p class="feature-description">Complementary skill matching using vector embeddings.</p>
+          </div>
+
+          <div class="feature-card">
+            <svg
+              class="feature-icon"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M32 8L36 24L32 40L28 24L32 8Z" fill="#F0ABFC" />
+              <path d="M32 8L36 24L32 40L28 24L32 8Z" stroke="#7C3AED" stroke-width="2" />
+              <circle
+                cx="32"
+                cy="32"
+                r="20"
+                stroke="#06B6D4"
+                stroke-width="2"
+                stroke-dasharray="4 4"
+              >
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  from="0 32 32"
+                  to="360 32 32"
+                  dur="3s"
+                  repeatCount="indefinite"
+                />
+              </circle>
+            </svg>
+            <h3 class="feature-title">Real-time Updates</h3>
+            <p class="feature-description">
+              Instant notifications when a teammate wants to connect.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Countdown Section -->
+    <section class="countdown-section">
+      <div class="container">
+        <h2 class="countdown-title">Next Major Hackathon Starts In:</h2>
+        <div class="countdown-boxes">
+          <div class="countdown-box">
+            <span class="countdown-number" id="days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-number" id="seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar">
+      <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      <a href="login.html" class="btn btn-secondary">Log In</a>
+    </div>
+
+    <script>
+      // Particle Background
+      const canvas = document.getElementById("particles-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const particleCount = 80;
+      const connectionDistance = 100;
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.vx = (Math.random() - 0.5) * 0.5;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.radius = Math.random() * 2 + 1;
+          this.color = Math.random() > 0.5 ? "#7C3AED" : "#06B6D4";
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+          if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      function drawConnections() {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < connectionDistance) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(124, 58, 237, ${1 - distance / connectionDistance})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((particle) => {
+          particle.update();
+          particle.draw();
+        });
+        drawConnections();
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      // Mascot Eye Tracking
+      const mascotHead = document.getElementById("mascot-head");
+      const leftEyeGroup = document.getElementById("left-eye-group");
+      const rightEyeGroup = document.getElementById("right-eye-group");
+      const leftEye = document.getElementById("left-eye");
+      const rightEye = document.getElementById("right-eye");
+
+      document.addEventListener("mousemove", (e) => {
+        const mascotRect = document.getElementById("mascot").getBoundingClientRect();
+        const mascotCenterX = mascotRect.left + mascotRect.width / 2;
+        const mascotCenterY = mascotRect.top + mascotRect.height / 2;
+
+        // Calculate angle to cursor
+        const angle = Math.atan2(e.clientY - mascotCenterY, e.clientX - mascotCenterX);
+        const headRotation = ((angle * 180) / Math.PI) * 0.04; // Subtle rotation
+        mascotHead.style.transform = `rotate(${Math.max(-6, Math.min(6, headRotation))}deg)`;
+
+        // Move eyes
+        const leftEyeRect = leftEye.getBoundingClientRect();
+        const rightEyeRect = rightEye.getBoundingClientRect();
+
+        const leftAngle = Math.atan2(
+          e.clientY - (leftEyeRect.top + leftEyeRect.height / 2),
+          e.clientX - (leftEyeRect.left + leftEyeRect.width / 2)
+        );
+        const rightAngle = Math.atan2(
+          e.clientY - (rightEyeRect.top + rightEyeRect.height / 2),
+          e.clientX - (rightEyeRect.left + rightEyeRect.width / 2)
+        );
+
+        const maxMove = 6;
+        leftEyeGroup.style.transform = `translate(${Math.cos(leftAngle) * maxMove}px, ${Math.sin(leftAngle) * maxMove}px)`;
+        rightEyeGroup.style.transform = `translate(${Math.cos(rightAngle) * maxMove}px, ${Math.sin(rightAngle) * maxMove}px)`;
+      });
+
+      // Mascot Blinking
+      function blink() {
+        leftEye.style.transform = "scaleY(0.05)";
+        rightEye.style.transform = "scaleY(0.05)";
+        leftEye.style.transition = "transform 0.15s";
+        rightEye.style.transition = "transform 0.15s";
+
+        setTimeout(() => {
+          leftEye.style.transform = "scaleY(1)";
+          rightEye.style.transform = "scaleY(1)";
+        }, 150);
+
+        setTimeout(blink, Math.random() * 3000 + 4000);
+      }
+      blink();
+
+      // Headphone Pulse
+      const headphones = document.getElementById("headphones");
+      setInterval(() => {
+        headphones.style.animation = "headphonePulse 2s ease-in-out infinite";
+      }, 100);
+
+      // Typewriter Effect
+      const phrases = ["AI-powered matching.", "Skill-aware teaming.", "Built for hackers."];
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      const typewriterElement = document.getElementById("typewriter");
+
+      function typeWriter() {
+        const currentPhrase = phrases[phraseIndex];
+
+        if (isDeleting) {
+          typewriterElement.textContent = currentPhrase.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typewriterElement.textContent = currentPhrase.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        let typeSpeed = isDeleting ? 50 : 100;
+
+        if (!isDeleting && charIndex === currentPhrase.length) {
+          typeSpeed = 2000;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          typeSpeed = 500;
+        }
+
+        setTimeout(typeWriter, typeSpeed);
+      }
+
+      typeWriter();
+
+      // Animated Stats Counter
+      function animateCounter(id, target, duration) {
+        const element = document.getElementById(id);
+        const start = 0;
+        const increment = target / (duration / 16);
+        let current = start;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            element.textContent = target.toLocaleString();
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(current).toLocaleString();
+          }
+        }, 16);
+      }
+
+      animateCounter("stat-devs", 2400, 1500);
+      animateCounter("stat-events", 180, 1500);
+      animateCounter("stat-match", 94, 1500);
+
+      // Countdown Timer
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + 30);
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+
+        if (daysEl.textContent !== String(days).padStart(2, "0")) {
+          daysEl.classList.add("flip");
+          setTimeout(() => daysEl.classList.remove("flip"), 600);
+        }
+        if (hoursEl.textContent !== String(hours).padStart(2, "0")) {
+          hoursEl.classList.add("flip");
+          setTimeout(() => hoursEl.classList.remove("flip"), 600);
+        }
+        if (minutesEl.textContent !== String(minutes).padStart(2, "0")) {
+          minutesEl.classList.add("flip");
+          setTimeout(() => minutesEl.classList.remove("flip"), 600);
+        }
+        if (secondsEl.textContent !== String(seconds).padStart(2, "0")) {
+          secondsEl.classList.add("flip");
+          setTimeout(() => secondsEl.classList.remove("flip"), 600);
+        }
+
+        daysEl.textContent = String(days).padStart(2, "0");
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minutesEl.textContent = String(minutes).padStart(2, "0");
+        secondsEl.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
+  </body>
+</html>

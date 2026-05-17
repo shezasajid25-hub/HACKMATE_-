@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In - HackMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0a0a1a;
+        color: #e2e8f0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      #particles-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .auth-container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 440px;
+        padding: 20px;
+      }
+
+      .form-card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 48px 40px;
+        backdrop-filter: blur(16px);
+        margin-top: 100px;
+      }
+
+      /* Mascot Head */
+      .mascot-head {
+        position: absolute;
+        top: -90px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 180px;
+        height: 140px;
+        transition: transform 0.2s ease;
+      }
+
+      #mascot-head-svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      @keyframes floatY {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(-8px);
+        }
+      }
+
+      .mascot-head {
+        animation: floatY 3.5s ease-in-out infinite;
+      }
+
+      .hand {
+        transition: transform 0.3s ease-out;
+      }
+
+      h1 {
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        text-align: center;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 32px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+
+      input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+        padding: 14px 16px;
+        color: #e2e8f0;
+        font-size: 16px;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s ease;
+      }
+
+      input::placeholder {
+        color: #64748b;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+      }
+
+      .btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        font-family: "Inter", sans-serif;
+      }
+
+      .btn-primary {
+        background: #7c3aed;
+        color: white;
+        margin-bottom: 16px;
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 0 24px rgba(124, 58, 237, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        margin: 24px 0;
+        color: #64748b;
+        font-size: 14px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .divider::before {
+        margin-right: 12px;
+      }
+
+      .divider::after {
+        margin-left: 12px;
+      }
+
+      .social-buttons {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .btn-social {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.06);
+        color: #e2e8f0;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-social:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .footer-link {
+        text-align: center;
+        font-size: 14px;
+        color: #64748b;
+      }
+
+      .footer-link a {
+        color: #f0abfc;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .footer-link a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        .form-card {
+          padding: 40px 24px;
+        }
+
+        .mascot-head {
+          width: 140px;
+          height: 110px;
+          top: -70px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="auth-container">
+      <div class="form-card">
+        <!-- Mascot Head -->
+        <div class="mascot-head">
+          <svg id="mascot-head-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="eye-glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                <feMerge>
+                  <feMergeNode in="coloredBlur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Head Group (rotates) -->
+            <g id="mascot-head">
+              <!-- Hoodie Back -->
+              <ellipse cx="100" cy="95" rx="55" ry="50" fill="#2D2D44" />
+
+              <!-- Hoodie Sides -->
+              <path d="M 50 70 Q 45 90 50 110 L 60 110 Q 55 90 60 70 Z" fill="#2D2D44" />
+              <path d="M 150 70 Q 155 90 150 110 L 140 110 Q 145 90 140 70 Z" fill="#2D2D44" />
+
+              <!-- Hoodie Peak -->
+              <path d="M 85 30 L 100 20 L 115 30 Q 110 40 100 42 Q 90 40 85 30 Z" fill="#2D2D44" />
+
+              <!-- Hoodie Edge Highlight -->
+              <path d="M 50 70 Q 45 90 50 110" stroke="#3D3D5C" stroke-width="2" fill="none" />
+              <path d="M 150 70 Q 155 90 150 110" stroke="#3D3D5C" stroke-width="2" fill="none" />
+
+              <!-- Shoulders (visible at bottom) -->
+              <ellipse cx="100" cy="140" rx="60" ry="25" fill="#2D2D44" />
+              <ellipse cx="100" cy="135" rx="58" ry="20" fill="#1A1A2E" />
+
+              <!-- Head -->
+              <rect x="60" y="50" width="80" height="90" rx="40" fill="#1A1A2E" />
+
+              <!-- Drawstrings -->
+              <line x1="90" y1="135" x2="90" y2="155" stroke="#3D3D5C" stroke-width="2" />
+              <line x1="110" y1="135" x2="110" y2="155" stroke="#3D3D5C" stroke-width="2" />
+              <circle cx="90" cy="157" r="3" fill="#3D3D5C" />
+              <circle cx="110" cy="157" r="3" fill="#3D3D5C" />
+
+              <!-- Face Visor -->
+              <rect x="70" y="70" width="60" height="35" rx="8" fill="#0D0D0D" />
+
+              <!-- Hands (for password covering) -->
+              <g id="hands-container">
+                <rect
+                  id="left-hand"
+                  class="hand"
+                  x="65"
+                  y="130"
+                  width="20"
+                  height="28"
+                  rx="10"
+                  fill="#2D2D44"
+                  style="transform: translateY(60px)"
+                />
+                <rect
+                  id="right-hand"
+                  class="hand"
+                  x="115"
+                  y="130"
+                  width="20"
+                  height="28"
+                  rx="10"
+                  fill="#2D2D44"
+                  style="transform: translateY(60px)"
+                />
+              </g>
+
+              <!-- Eyes Container -->
+              <g id="eyes-container">
+                <!-- Left Eye -->
+                <g id="left-eye-group">
+                  <rect
+                    id="left-eye"
+                    x="80"
+                    y="82"
+                    width="16"
+                    height="12"
+                    rx="3"
+                    fill="#7C3AED"
+                    filter="url(#eye-glow)"
+                  />
+                </g>
+
+                <!-- Right Eye -->
+                <g id="right-eye-group">
+                  <rect
+                    id="right-eye"
+                    x="104"
+                    y="82"
+                    width="16"
+                    height="12"
+                    rx="3"
+                    fill="#7C3AED"
+                    filter="url(#eye-glow)"
+                  />
+                </g>
+              </g>
+
+              <!-- Headphones -->
+              <g id="headphones">
+                <!-- Left Cup -->
+                <circle cx="55" cy="75" r="12" fill="#06B6D4" />
+                <circle cx="55" cy="75" r="8" fill="#0D0D0D" />
+
+                <!-- Right Cup -->
+                <circle cx="145" cy="75" r="12" fill="#06B6D4" />
+                <circle cx="145" cy="75" r="8" fill="#0D0D0D" />
+
+                <!-- Band -->
+                <path
+                  d="M 55 63 Q 100 45 145 63"
+                  stroke="#444466"
+                  stroke-width="6"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <h1>Welcome back</h1>
+        <p class="subtitle">Log in to your HackMate account</p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Log In</button>
+        </form>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social-buttons">
+          <button class="btn btn-social">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              />
+              <path
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              />
+              <path
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              />
+              <path
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              />
+            </svg>
+            Google
+          </button>
+          <button class="btn btn-social">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+              />
+            </svg>
+            GitHub
+          </button>
+        </div>
+
+        <div class="footer-link">Don't have an account? <a href="signup.html">Sign up</a></div>
+      </div>
+    </div>
+
+    <script>
+      // Particle Background (same as landing page)
+      const canvas = document.getElementById("particles-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const particleCount = 80;
+      const connectionDistance = 100;
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.vx = (Math.random() - 0.5) * 0.5;
+          this.vy = (Math.random() - 0.5) * 0.5;
+          this.radius = Math.random() * 2 + 1;
+          this.color = Math.random() > 0.5 ? "#7C3AED" : "#06B6D4";
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+          if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      function drawConnections() {
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < connectionDistance) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(124, 58, 237, ${1 - distance / connectionDistance})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((particle) => {
+          particle.update();
+          particle.draw();
+        });
+        drawConnections();
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      // Mascot Interactions
+      const mascotHead = document.getElementById("mascot-head");
+      const leftEyeGroup = document.getElementById("left-eye-group");
+      const rightEyeGroup = document.getElementById("right-eye-group");
+      const leftEye = document.getElementById("left-eye");
+      const rightEye = document.getElementById("right-eye");
+      const leftHand = document.getElementById("left-hand");
+      const rightHand = document.getElementById("right-hand");
+      const eyesContainer = document.getElementById("eyes-container");
+
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+
+      let currentFocusedField = null;
+      let readingInterval = null;
+
+      // Cursor tracking (when no field is focused)
+      document.addEventListener("mousemove", (e) => {
+        if (currentFocusedField) return;
+
+        const mascotRect = document.getElementById("mascot-head-svg").getBoundingClientRect();
+        const mascotCenterX = mascotRect.left + mascotRect.width / 2;
+        const mascotCenterY = mascotRect.top + mascotRect.height / 2;
+
+        const angle = Math.atan2(e.clientY - mascotCenterY, e.clientX - mascotCenterX);
+        const headRotation = ((angle * 180) / Math.PI) * 0.04;
+        mascotHead.style.transform = `rotate(${Math.max(-6, Math.min(6, headRotation))}deg)`;
+
+        const leftEyeRect = leftEye.getBoundingClientRect();
+        const rightEyeRect = rightEye.getBoundingClientRect();
+
+        const leftAngle = Math.atan2(
+          e.clientY - (leftEyeRect.top + leftEyeRect.height / 2),
+          e.clientX - (leftEyeRect.left + leftEyeRect.width / 2)
+        );
+        const rightAngle = Math.atan2(
+          e.clientY - (rightEyeRect.top + rightEyeRect.height / 2),
+          e.clientX - (rightEyeRect.left + rightEyeRect.width / 2)
+        );
+
+        const maxMove = 6;
+        leftEyeGroup.style.transform = `translate(${Math.cos(leftAngle) * maxMove}px, ${Math.sin(leftAngle) * maxMove}px)`;
+        rightEyeGroup.style.transform = `translate(${Math.cos(rightAngle) * maxMove}px, ${Math.sin(rightAngle) * maxMove}px)`;
+      });
+
+      // Email field - looking down
+      emailInput.addEventListener("focus", () => {
+        currentFocusedField = "email";
+        mascotHead.style.transform = "rotate(0deg)";
+        leftEyeGroup.style.transform = "translate(0px, 8px)";
+        rightEyeGroup.style.transform = "translate(0px, 8px)";
+
+        // Start reading oscillation
+        let oscillate = true;
+        readingInterval = setInterval(() => {
+          if (emailInput.value.length > 0) {
+            const offset = oscillate ? 3 : -3;
+            leftEyeGroup.style.transform = `translate(${offset}px, 8px)`;
+            rightEyeGroup.style.transform = `translate(${offset}px, 8px)`;
+            oscillate = !oscillate;
+          }
+        }, 600);
+      });
+
+      emailInput.addEventListener("blur", () => {
+        if (currentFocusedField === "email") {
+          currentFocusedField = null;
+          clearInterval(readingInterval);
+          leftEyeGroup.style.transform = "translate(0px, 0px)";
+          rightEyeGroup.style.transform = "translate(0px, 0px)";
+        }
+      });
+
+      // Password field - covering eyes
+      passwordInput.addEventListener("focus", () => {
+        currentFocusedField = "password";
+        mascotHead.style.transform = "rotate(0deg) translateY(4px)";
+
+        // Slide hands up
+        leftHand.style.transform = "translateY(0px)";
+        rightHand.style.transform = "translateY(0px)";
+
+        // Dim eyes
+        setTimeout(() => {
+          leftEye.style.opacity = "0.1";
+          rightEye.style.opacity = "0.1";
+          leftEye.style.filter = "none";
+          rightEye.style.filter = "none";
+        }, 150);
+      });
+
+      passwordInput.addEventListener("blur", () => {
+        if (currentFocusedField === "password") {
+          currentFocusedField = null;
+          mascotHead.style.transform = "rotate(0deg) translateY(0px)";
+
+          // Slide hands down
+          leftHand.style.transform = "translateY(60px)";
+          rightHand.style.transform = "translateY(60px)";
+
+          // Restore eyes
+          leftEye.style.opacity = "1";
+          rightEye.style.opacity = "1";
+          leftEye.style.filter = "url(#eye-glow)";
+          rightEye.style.filter = "url(#eye-glow)";
+        }
+      });
+
+      // Blinking
+      function blink() {
+        if (currentFocusedField !== "password") {
+          leftEye.style.transform = "scaleY(0.05)";
+          rightEye.style.transform = "scaleY(0.05)";
+          leftEye.style.transition = "transform 0.15s";
+          rightEye.style.transition = "transform 0.15s";
+
+          setTimeout(() => {
+            leftEye.style.transform = "scaleY(1)";
+            rightEye.style.transform = "scaleY(1)";
+          }, 150);
+        }
+
+        setTimeout(blink, Math.random() * 3000 + 4000);
+      }
+      blink();
+
+      // Idle impatient animation
+      let idleTimer;
+      function resetIdleTimer() {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          if (!currentFocusedField) {
+            // Tap animation
+            const tap = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            tap.setAttribute("x", "140");
+            tap.setAttribute("y", "155");
+            tap.setAttribute("width", "12");
+            tap.setAttribute("height", "8");
+            tap.setAttribute("rx", "4");
+            tap.setAttribute("fill", "#2D2D44");
+            tap.style.animation = "tap 0.6s ease-out";
+            document.getElementById("mascot-head").appendChild(tap);
+
+            setTimeout(() => tap.remove(), 600);
+          }
+        }, 5000);
+      }
+
+      document.addEventListener("mousemove", resetIdleTimer);
+      document.addEventListener("keypress", resetIdleTimer);
+      resetIdleTimer();
+
+      // Add tap animation
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes tap {
+                0%, 100% { transform: translateY(0); opacity: 1; }
+                50% { transform: translateY(-10px); opacity: 0.5; }
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,712 @@
+// HackMate Database Schema
+// This schema defines all models for the hackathon platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================
+// USER & PROFILE MODELS
+// ============================================
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  name          String?
+  avatar        String?
+  bio           String?   @db.Text
+  location      String?
+  githubUrl     String?
+  linkedinUrl   String?
+  portfolioUrl  String?
+  
+  // User preferences
+  lookingForTeam    Boolean @default(true)
+  availableForHire  Boolean @default(false)
+  
+  // Profile completion tracking
+  profileCompleted  Boolean @default(false)
+  onboardingStep    Int     @default(0)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastActiveAt  DateTime  @default(now())
+  
+  // Relations
+  skills        UserSkill[]
+  interests     UserInterest[]
+  embedding     UserEmbedding?
+  teams         TeamMember[]
+  ownedTeams    Team[]        @relation("TeamOwner")
+  projects      Project[]
+  matches       Match[]       @relation("UserMatches")
+  matchedWith   Match[]       @relation("MatchedUsers")
+  eventRegistrations EventRegistration[]
+  notifications Notification[]
+  
+  // Team collaboration relations
+  teamMessages  TeamMessage[]
+  assignedTasks TeamTask[]    @relation("AssignedTasks")
+  createdTasks  TeamTask[]    @relation("CreatedTasks")
+  uploadedFiles TeamFile[]
+  teamActivities TeamActivity[]
+  
+  // Project engagement relations
+  projectLikes  ProjectLike[]
+  projectComments ProjectComment[]
+  
+  @@index([email])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model UserSkill {
+  id            String   @id @default(uuid())
+  userId        String
+  skillName     String
+  proficiency   SkillLevel
+  yearsOfExp    Int?
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, skillName])
+  @@index([userId])
+  @@index([skillName])
+  @@map("user_skills")
+}
+
+model UserInterest {
+  id            String   @id @default(uuid())
+  userId        String
+  interest      String
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, interest])
+  @@index([userId])
+  @@map("user_interests")
+}
+
+// ============================================
+// EMBEDDING MODELS (Phase 3)
+// ============================================
+
+model UserEmbedding {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  
+  // Embedding data
+  embedding     Float[]  // Vector embedding from OpenAI
+  embeddingModel String  @default("text-embedding-3-small")
+  dimension     Int      @default(1536)
+  
+  // Profile text used for embedding
+  profileText   String   @db.Text
+  
+  // Metadata
+  skillsHash    String   // Hash of skills to detect changes
+  interestsHash String   // Hash of interests to detect changes
+  
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relations
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@map("user_embeddings")
+}
+
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+// ============================================
+// ORGANIZATION MODELS
+// ============================================
+
+model Organization {
+  id            String    @id @default(uuid())
+  name          String
+  type          OrganizationType @default(COLLEGE)
+  email         String    @unique
+  website       String?
+  description   String?   @db.Text
+  logo          String?
+  
+  // Authentication - link to Supabase auth
+  authUserId    String?   @unique // Supabase auth user ID
+  
+  // Contact information
+  contactName   String?
+  contactEmail  String?
+  contactPhone  String?
+  
+  // Location
+  address       String?
+  city          String?
+  country       String?
+  
+  // Verification
+  isVerified    Boolean   @default(false)
+  verifiedAt    DateTime?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  events        Event[]
+  registeredEmails OrganizationEmail[]
+  
+  @@index([email])
+  @@index([type])
+  @@index([isVerified])
+  @@index([authUserId])
+  @@map("organizations")
+}
+
+// New model for organization to register participant emails
+model OrganizationEmail {
+  id              String    @id @default(uuid())
+  organizationId  String
+  email           String
+  name            String?
+  eventId         String?   // Optional: link to specific event
+  
+  // Status
+  isRegistered    Boolean   @default(false)
+  registeredAt    DateTime?
+  
+  // Timestamps
+  createdAt       DateTime  @default(now())
+  
+  // Relations
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  event           Event?       @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  
+  @@unique([organizationId, email, eventId])
+  @@index([organizationId])
+  @@index([email])
+  @@index([eventId])
+  @@map("organization_emails")
+}
+
+enum OrganizationType {
+  COLLEGE
+  UNIVERSITY
+  COMPANY
+  COMMUNITY
+  OTHER
+}
+
+// ============================================
+// EVENT MODELS
+// ============================================
+
+model Event {
+  id            String    @id @default(uuid())
+  title         String
+  description   String    @db.Text
+  shortDesc     String?
+  
+  // Event details
+  organizerName String
+  organizerEmail String?
+  organizationId String?
+  website       String?
+  
+  // Location
+  isVirtual     Boolean   @default(false)
+  venue         String?
+  address       String?
+  city          String?
+  country       String?
+  latitude      Float?
+  longitude     Float?
+  
+  // Dates
+  startDate     DateTime
+  endDate       DateTime
+  registrationDeadline DateTime?
+  
+  // Event info
+  maxTeamSize   Int       @default(4)
+  minTeamSize   Int       @default(1)
+  maxParticipants Int?
+  prizePool     String?
+  tags          String[]
+  
+  // Status
+  status        EventStatus @default(UPCOMING)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  organization  Organization? @relation(fields: [organizationId], references: [id])
+  registrations EventRegistration[]
+  teams         Team[]
+  registeredEmails OrganizationEmail[]
+  
+  @@index([startDate])
+  @@index([status])
+  @@index([city])
+  @@index([organizationId])
+  @@map("events")
+}
+
+model EventRegistration {
+  id            String    @id @default(uuid())
+  userId        String
+  eventId       String
+  
+  status        RegistrationStatus @default(REGISTERED)
+  registeredAt  DateTime  @default(now())
+  
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event         Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, eventId])
+  @@index([userId])
+  @@index([eventId])
+  @@map("event_registrations")
+}
+
+enum EventStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+enum RegistrationStatus {
+  REGISTERED
+  WAITLISTED
+  CANCELLED
+  ATTENDED
+}
+
+// ============================================
+// TEAM MODELS
+// ============================================
+
+model Team {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?   @db.Text
+  eventId       String?
+  ownerId       String
+  
+  // Team settings
+  isLookingForMembers Boolean @default(true)
+  maxMembers    Int       @default(4)
+  requiredSkills String[]
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  owner         User      @relation("TeamOwner", fields: [ownerId], references: [id])
+  event         Event?    @relation(fields: [eventId], references: [id])
+  members       TeamMember[]
+  projects      Project[]
+  invitations   TeamInvitation[]
+  
+  // Team collaboration relations
+  messages      TeamMessage[]
+  tasks         TeamTask[]
+  files         TeamFile[]
+  activities    TeamActivity[]
+  
+  @@index([eventId])
+  @@index([ownerId])
+  @@index([createdAt])
+  @@map("teams")
+}
+
+model TeamMember {
+  id            String    @id @default(uuid())
+  teamId        String
+  userId        String
+  role          TeamRole  @default(MEMBER)
+  
+  joinedAt      DateTime  @default(now())
+  
+  team          Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([teamId, userId])
+  @@index([teamId])
+  @@index([userId])
+  @@map("team_members")
+}
+
+model TeamInvitation {
+  id            String    @id @default(uuid())
+  teamId        String
+  email         String
+  status        InvitationStatus @default(PENDING)
+  
+  invitedAt     DateTime  @default(now())
+  respondedAt   DateTime?
+  
+  team          Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  
+  @@index([teamId])
+  @@index([email])
+  @@map("team_invitations")
+}
+
+enum TeamRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+// ============================================
+// MATCHING MODELS
+// ============================================
+
+model Match {
+  id            String    @id @default(uuid())
+  userId        String
+  matchedUserId String
+  
+  // Match scoring (new multi-factor scoring system)
+  score                 Float   // Total weighted score (0-1)
+  vectorSimilarity      Float   // Cosine similarity from embeddings (40%)
+  skillComplementarity  Float   // Skill complementarity score (30%)
+  experienceBalance     Float   // Experience level balance (20%)
+  locationProximity     Float   // Location proximity score (10%)
+  
+  // Legacy fields (kept for backward compatibility)
+  compatibilityScore Float   @default(0)
+  skillMatchScore    Float   @default(0)
+  interestMatchScore Float   @default(0)
+  
+  // Match metadata
+  explanation   String[]  // Human-readable match explanations
+  confidence    String    @default("medium") // high, medium, low
+  matchReason   String?   @db.Text
+  sharedSkills  String[]
+  sharedInterests String[]
+  
+  // Status
+  status        MatchStatus @default(PENDING)
+  viewedAt      DateTime?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  user          User      @relation("UserMatches", fields: [userId], references: [id], onDelete: Cascade)
+  matchedUser   User      @relation("MatchedUsers", fields: [matchedUserId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, matchedUserId])
+  @@index([userId])
+  @@index([matchedUserId])
+  @@index([score])
+  @@index([compatibilityScore])
+  @@map("matches")
+}
+
+enum MatchStatus {
+  PENDING
+  VIEWED
+  LIKED
+  PASSED
+  CONNECTED
+}
+
+// ============================================
+// PROJECT MODELS
+// ============================================
+
+model Project {
+  id            String    @id @default(uuid())
+  title         String
+  description   String    @db.Text
+  shortDesc     String?
+  
+  // Project details
+  teamId        String?
+  userId        String
+  eventId       String?
+  
+  // Project links
+  githubUrl     String?
+  liveUrl       String?
+  videoUrl      String?
+  
+  // Project metadata
+  techStack     String[]
+  tags          String[]
+  coverImage    String?
+  images        String[]
+  
+  // Engagement
+  viewCount     Int       @default(0)
+  likeCount     Int       @default(0)
+  commentCount  Int       @default(0)
+  
+  // Status
+  isPublished   Boolean   @default(false)
+  isFeatured    Boolean   @default(false)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  publishedAt   DateTime?
+  
+  // Relations
+  team          Team?     @relation(fields: [teamId], references: [id])
+  user          User      @relation(fields: [userId], references: [id])
+  likes         ProjectLike[]
+  comments      ProjectComment[]
+  
+  @@index([userId])
+  @@index([teamId])
+  @@index([isPublished])
+  @@index([createdAt])
+  @@index([likeCount])
+  @@map("projects")
+}
+
+model ProjectLike {
+  id            String    @id @default(uuid())
+  projectId     String
+  userId        String
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  
+  // Relations
+  project       Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([projectId, userId])
+  @@index([projectId])
+  @@index([userId])
+  @@map("project_likes")
+}
+
+model ProjectComment {
+  id            String    @id @default(uuid())
+  projectId     String
+  userId        String
+  content       String    @db.Text
+  
+  // Comment metadata
+  isEdited      Boolean   @default(false)
+  editedAt      DateTime?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  project       Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([projectId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("project_comments")
+}
+
+// ============================================
+// NOTIFICATION MODELS
+// ============================================
+
+model Notification {
+  id            String    @id @default(uuid())
+  userId        String
+  
+  type          NotificationType
+  title         String
+  message       String    @db.Text
+  
+  // Notification metadata
+  actionUrl     String?
+  metadata      Json?
+  
+  // Status
+  isRead        Boolean   @default(false)
+  readAt        DateTime?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  
+  // Relations
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+enum NotificationType {
+  MATCH_FOUND
+  TEAM_INVITATION
+  TEAM_REQUEST
+  EVENT_REMINDER
+  PROJECT_LIKE
+  SYSTEM
+}
+
+// ============================================
+// TEAM COLLABORATION MODELS (Phase 6)
+// ============================================
+
+model TeamMessage {
+  id            String    @id @default(uuid())
+  teamId        String
+  userId        String
+  content       String    @db.Text
+  
+  // Message metadata
+  isEdited      Boolean   @default(false)
+  editedAt      DateTime?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  
+  // Relations
+  team          Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([teamId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("team_messages")
+}
+
+model TeamTask {
+  id            String    @id @default(uuid())
+  teamId        String
+  title         String
+  description   String?   @db.Text
+  
+  // Task assignment
+  assignedToId  String?
+  createdById   String
+  
+  // Task details
+  status        TaskStatus @default(TODO)
+  priority      TaskPriority @default(MEDIUM)
+  dueDate       DateTime?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  completedAt   DateTime?
+  
+  // Relations
+  team          Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  assignedTo    User?     @relation("AssignedTasks", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy     User      @relation("CreatedTasks", fields: [createdById], references: [id])
+  
+  @@index([teamId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([dueDate])
+  @@map("team_tasks")
+}
+
+model TeamFile {
+  id            String    @id @default(uuid())
+  teamId        String
+  uploadedById  String
+  
+  // File details
+  fileName      String
+  fileUrl       String
+  fileSize      Int       // in bytes
+  mimeType      String
+  
+  // File metadata
+  description   String?   @db.Text
+  
+  // Timestamps
+  uploadedAt    DateTime  @default(now())
+  
+  // Relations
+  team          Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  uploadedBy    User      @relation(fields: [uploadedById], references: [id])
+  
+  @@index([teamId])
+  @@index([uploadedById])
+  @@index([uploadedAt])
+  @@map("team_files")
+}
+
+model TeamActivity {
+  id            String    @id @default(uuid())
+  teamId        String
+  userId        String
+  
+  // Activity details
+  activityType  ActivityType
+  description   String    @db.Text
+  metadata      Json?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  
+  // Relations
+  team          Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id])
+  
+  @@index([teamId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("team_activities")
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  IN_REVIEW
+  COMPLETED
+  CANCELLED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ActivityType {
+  MEMBER_JOINED
+  MEMBER_LEFT
+  MEMBER_ROLE_CHANGED
+  TASK_CREATED
+  TASK_ASSIGNED
+  TASK_COMPLETED
+  FILE_UPLOADED
+  MESSAGE_SENT
+  TEAM_UPDATED
+}

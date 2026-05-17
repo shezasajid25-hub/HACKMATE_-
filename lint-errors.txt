@@ -1,0 +1,687 @@
+
+> hackmate@0.1.0 lint
+> eslint
+
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/auth/session/route.ts
+  11:27  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/health/__tests__/health.test.ts
+  25:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  37:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  48:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  59:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  69:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/health/route.ts
+  35:12  warning  '_error' is defined but never used  @typescript-eslint/no-unused-vars
+  51:12  warning  '_error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/matches/analytics/route.ts
+  20:27  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/notifications/route.ts
+  131:29  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+  161:30  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/organizations/[organizationId]/emails/route.ts
+  4:48  warning  'paginatedResponse' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/projects/[projectId]/route.ts
+  136:17  warning  '_id' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/teams/[teamId]/messages/route.ts
+  5:48  warning  'NotFoundError' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/api/teams/[teamId]/tasks/[taskId]/route.ts
+  127:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/app/dashboard/page.tsx
+   10:3   warning  'TrendingUp' is defined but never used                                                                                                                        @typescript-eslint/no-unused-vars
+   11:3   warning  'Award' is defined but never used                                                                                                                             @typescript-eslint/no-unused-vars
+   19:3   warning  'Bell' is defined but never used                                                                                                                              @typescript-eslint/no-unused-vars
+   38:41  warning  'fadeIn' is defined but never used                                                                                                                            @typescript-eslint/no-unused-vars
+  244:17  error    Do not use an `<a>` element to navigate to `/events/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+  295:19  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                               react/no-unescaped-entities
+  295:26  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                               react/no-unescaped-entities
+  405:39  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                               react/no-unescaped-entities
+  419:54  warning  'index' is defined but never used                                                                                                                             @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/design-system/page.tsx
+   7:3  warning  'Zap' is defined but never used                    @typescript-eslint/no-unused-vars
+  30:3  warning  'InlineConnectionPulse' is defined but never used  @typescript-eslint/no-unused-vars
+  44:3  warning  'NotificationBadge' is defined but never used      @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/[eventId]/page.tsx
+    7:37  warning  'Tag' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+    7:49  warning  'Building2' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+   86:5   error    Error: Cannot access variable before it is declared
+
+`fetchEventDetails` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/[eventId]/page.tsx:86:5
+  84 |
+  85 |   useEffect(() => {
+> 86 |     fetchEventDetails();
+     |     ^^^^^^^^^^^^^^^^^ `fetchEventDetails` accessed before it is declared
+  87 |     fetchTeams();
+  88 |     checkRegistration();
+  89 |   }, [eventId]);
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/[eventId]/page.tsx:119:3
+  117 |   }, [event]);
+  118 |
+> 119 |   const fetchEventDetails = async () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 120 |     try {
+      | ^^^^^^^^^
+> 121 |       const response = await fetch(`/api/events/${eventId}`);
+      …
+      | ^^^^^^^^^
+> 130 |     }
+      | ^^^^^^^^^
+> 131 |   };
+      | ^^^^^ `fetchEventDetails` is declared here
+  132 |
+  133 |   const fetchTeams = async () => {
+  134 |     try {        react-hooks/immutability
+   87:5   error    Error: Cannot access variable before it is declared
+
+`fetchTeams` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/[eventId]/page.tsx:87:5
+  85 |   useEffect(() => {
+  86 |     fetchEventDetails();
+> 87 |     fetchTeams();
+     |     ^^^^^^^^^^ `fetchTeams` accessed before it is declared
+  88 |     checkRegistration();
+  89 |   }, [eventId]);
+  90 |
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/[eventId]/page.tsx:133:3
+  131 |   };
+  132 |
+> 133 |   const fetchTeams = async () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 134 |     try {
+      | ^^^^^^^^^
+> 135 |       const response = await fetch(`/api/teams?eventId=${eventId}`);
+      …
+      | ^^^^^^^^^
+> 142 |     }
+      | ^^^^^^^^^
+> 143 |   };
+      | ^^^^^ `fetchTeams` is declared here
+  144 |
+  145 |   const checkRegistration = async () => {
+  146 |     try {                                              react-hooks/immutability
+   88:5   error    Error: Cannot access variable before it is declared
+
+`checkRegistration` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/[eventId]/page.tsx:88:5
+  86 |     fetchEventDetails();
+  87 |     fetchTeams();
+> 88 |     checkRegistration();
+     |     ^^^^^^^^^^^^^^^^^ `checkRegistration` accessed before it is declared
+  89 |   }, [eventId]);
+  90 |
+  91 |   // Countdown timer
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/[eventId]/page.tsx:145:3
+  143 |   };
+  144 |
+> 145 |   const checkRegistration = async () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 146 |     try {
+      | ^^^^^^^^^
+> 147 |       const response = await fetch('/api/auth/session');
+      …
+      | ^^^^^^^^^
+> 158 |     }
+      | ^^^^^^^^^
+> 159 |   };
+      | ^^^^^ `checkRegistration` is declared here
+  160 |
+  161 |   const handleRegister = async () => {
+  162 |     setRegistering(true);  react-hooks/immutability
+   89:6   warning  React Hook useEffect has missing dependencies: 'checkRegistration', 'fetchEventDetails', and 'fetchTeams'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/exhaustive-deps
+  156:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  213:16  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  451:58  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         react/no-unescaped-entities
+  468:58  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         react/no-unescaped-entities
+  471:26  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         react/no-unescaped-entities
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/page.tsx
+   4:36  warning  'Filter' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+  62:5   error    Error: Cannot access variable before it is declared
+
+`fetchEvents` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/page.tsx:62:5
+  60 |   // Fetch events
+  61 |   useEffect(() => {
+> 62 |     fetchEvents();
+     |     ^^^^^^^^^^^ `fetchEvents` accessed before it is declared
+  63 |     getUserLocation();
+  64 |   }, []);
+  65 |
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/page.tsx:71:3
+  69 |   }, [events, filters, userLocation]);
+  70 |
+> 71 |   const fetchEvents = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 72 |     try {
+     | ^^^^^^^^^
+> 73 |       setLoading(true);
+     …
+     | ^^^^^^^^^
+> 83 |     }
+     | ^^^^^^^^^
+> 84 |   };
+     | ^^^^^ `fetchEvents` is declared here
+  85 |
+  86 |   const getUserLocation = () => {
+  87 |     if (navigator.geolocation) {                                                                                                                                                                                                                                   react-hooks/immutability
+  63:5   error    Error: Cannot access variable before it is declared
+
+`getUserLocation` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/page.tsx:63:5
+  61 |   useEffect(() => {
+  62 |     fetchEvents();
+> 63 |     getUserLocation();
+     |     ^^^^^^^^^^^^^^^ `getUserLocation` accessed before it is declared
+  64 |   }, []);
+  65 |
+  66 |   // Apply filters and sorting
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/page.tsx:86:3
+   84 |   };
+   85 |
+>  86 |   const getUserLocation = () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  87 |     if (navigator.geolocation) {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  88 |       navigator.geolocation.getCurrentPosition(
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 103 |     }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 104 |   };
+      | ^^^^^ `getUserLocation` is declared here
+  105 |
+  106 |   const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+  107 |     const R = 6371; // Earth's radius in km                             react-hooks/immutability
+  68:5   error    Error: Cannot access variable before it is declared
+
+`applyFiltersAndSort` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/page.tsx:68:5
+  66 |   // Apply filters and sorting
+  67 |   useEffect(() => {
+> 68 |     applyFiltersAndSort();
+     |     ^^^^^^^^^^^^^^^^^^^ `applyFiltersAndSort` accessed before it is declared
+  69 |   }, [events, filters, userLocation]);
+  70 |
+  71 |   const fetchEvents = async () => {
+
+/Users/abdulsamad/Downloads/Hackmate/app/events/page.tsx:118:3
+  116 |   };
+  117 |
+> 118 |   const applyFiltersAndSort = () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 119 |     let filtered = [...events];
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 120 |
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 195 |     setFilteredEvents(filtered);
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 196 |   };
+      | ^^^^^ `applyFiltersAndSort` is declared here
+  197 |
+  198 |   const handleFilterChange = (newFilters: Partial<Filters>) => {
+  199 |     setFilters(prev => ({ ...prev, ...newFilters }));  react-hooks/immutability
+  69:6   warning  React Hook useEffect has a missing dependency: 'applyFiltersAndSort'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/exhaustive-deps
+  95:10  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/login/login-form.tsx
+   45:19  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+   61:19  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  197:16  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/Users/abdulsamad/Downloads/Hackmate/app/matches/page.tsx
+  48:5   error  Error: Cannot access variable before it is declared
+
+`fetchMatches` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/matches/page.tsx:48:5
+  46 |
+  47 |   useEffect(() => {
+> 48 |     fetchMatches();
+     |     ^^^^^^^^^^^^ `fetchMatches` accessed before it is declared
+  49 |   }, []);
+  50 |
+  51 |   const fetchMatches = async () => {
+
+/Users/abdulsamad/Downloads/Hackmate/app/matches/page.tsx:51:3
+  49 |   }, []);
+  50 |
+> 51 |   const fetchMatches = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |     try {
+     | ^^^^^^^^^
+> 53 |       setLoading(true);
+     …
+     | ^^^^^^^^^
+> 85 |     }
+     | ^^^^^^^^^
+> 86 |   };
+     | ^^^^^ `fetchMatches` is declared here
+  87 |
+  88 |   const handleLike = async (matchId: string) => {
+  89 |     try {  react-hooks/immutability
+  58:56  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/app/organizations/create/page.tsx
+  45:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/app/organizations/dashboard/page.tsx
+  80:6  warning  React Hook React.useEffect has a missing dependency: 'loadDashboard'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/Users/abdulsamad/Downloads/Hackmate/app/organizations/login/organization-login-form.tsx
+   45:19  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  172:16  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/Users/abdulsamad/Downloads/Hackmate/app/organizations/page.tsx
+   30:5   error    Error: Cannot access variable before it is declared
+
+`fetchOrganizations` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/organizations/page.tsx:30:5
+  28 |
+  29 |   useEffect(() => {
+> 30 |     fetchOrganizations();
+     |     ^^^^^^^^^^^^^^^^^^ `fetchOrganizations` accessed before it is declared
+  31 |   }, [searchTerm, typeFilter]);
+  32 |
+  33 |   const fetchOrganizations = async () => {
+
+/Users/abdulsamad/Downloads/Hackmate/app/organizations/page.tsx:33:3
+  31 |   }, [searchTerm, typeFilter]);
+  32 |
+> 33 |   const fetchOrganizations = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 34 |     try {
+     | ^^^^^^^^^
+> 35 |       const params = new URLSearchParams();
+     …
+     | ^^^^^^^^^
+> 49 |     }
+     | ^^^^^^^^^
+> 50 |   };
+     | ^^^^^ `fetchOrganizations` is declared here
+  51 |
+  52 |   return (
+  53 |     <div className="min-h-screen bg-gradient-to-br from-[#0A0A1A] via-[#1a1a2e] to-[#0A0A1A] text-white">  react-hooks/immutability
+   31:6   warning  React Hook useEffect has a missing dependency: 'fetchOrganizations'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   react-hooks/exhaustive-deps
+  116:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @next/next/no-img-element
+
+/Users/abdulsamad/Downloads/Hackmate/app/organizations/signup/organization-signup-form.tsx
+   89:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  204:87  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/app/page.tsx
+  12:10  warning  'countdown' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/app/profile/page.tsx
+    8:3   warning  'User' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   11:3   warning  'Briefcase' is defined but never used                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+   16:3   warning  'Upload' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   22:3   warning  'Star' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   23:3   warning  'TrendingUp' is defined but never used                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+   34:3   warning  'InteractiveGlassCard' is defined but never used                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   37:41  warning  'fadeIn' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   37:49  warning  'scaleIn' is defined but never used                                                                                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+  334:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/Users/abdulsamad/Downloads/Hackmate/app/projects/[projectId]/page.tsx
+  74:5  error    Error: Cannot access variable before it is declared
+
+`fetchProject` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/projects/[projectId]/page.tsx:74:5
+  72 |
+  73 |   useEffect(() => {
+> 74 |     fetchProject();
+     |     ^^^^^^^^^^^^ `fetchProject` accessed before it is declared
+  75 |   }, [projectId]);
+  76 |
+  77 |   const fetchProject = async () => {
+
+/Users/abdulsamad/Downloads/Hackmate/app/projects/[projectId]/page.tsx:77:3
+  75 |   }, [projectId]);
+  76 |
+> 77 |   const fetchProject = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 78 |     try {
+     | ^^^^^^^^^
+> 79 |       const response = await fetch(`/api/projects/${projectId}`);
+     …
+     | ^^^^^^^^^
+> 93 |     }
+     | ^^^^^^^^^
+> 94 |   };
+     | ^^^^^ `fetchProject` is declared here
+  95 |
+  96 |   const handleLike = async () => {
+  97 |     try {  react-hooks/immutability
+  75:6  warning  React Hook useEffect has a missing dependency: 'fetchProject'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/exhaustive-deps
+
+/Users/abdulsamad/Downloads/Hackmate/app/projects/page.tsx
+  54:5  error    Error: Cannot access variable before it is declared
+
+`fetchProjects` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/projects/page.tsx:54:5
+  52 |
+  53 |   useEffect(() => {
+> 54 |     fetchProjects();
+     |     ^^^^^^^^^^^^^ `fetchProjects` accessed before it is declared
+  55 |   }, [filters]);
+  56 |
+  57 |   const fetchProjects = async () => {
+
+/Users/abdulsamad/Downloads/Hackmate/app/projects/page.tsx:57:3
+  55 |   }, [filters]);
+  56 |
+> 57 |   const fetchProjects = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 58 |     setLoading(true);
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 59 |     try {
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 78 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^
+> 79 |   };
+     | ^^^^^ `fetchProjects` is declared here
+  80 |
+  81 |   const handleFilterChange = (key: string, value: string) => {
+  82 |     setFilters(prev => ({ ...prev, [key]: value }));  react-hooks/immutability
+  55:6  warning  React Hook useEffect has a missing dependency: 'fetchProjects'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/exhaustive-deps
+
+/Users/abdulsamad/Downloads/Hackmate/app/signup/enhanced-signup-form.tsx
+  223:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/app/signup/signup-form.tsx
+  62:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  78:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/app/teams/[teamId]/page.tsx
+   16:3   warning  'UserPlus' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   25:10  warning  'staggerContainer' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unused-vars
+   25:28  warning  'staggerItem' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+   61:50  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   62:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   63:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   64:54  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   67:5   error    Error: Cannot access variable before it is declared
+
+`loadTeamData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/abdulsamad/Downloads/Hackmate/app/teams/[teamId]/page.tsx:67:5
+  65 |
+  66 |   React.useEffect(() => {
+> 67 |     loadTeamData();
+     |     ^^^^^^^^^^^^ `loadTeamData` accessed before it is declared
+  68 |   }, [teamId]);
+  69 |
+  70 |   const loadTeamData = async () => {
+
+/Users/abdulsamad/Downloads/Hackmate/app/teams/[teamId]/page.tsx:70:3
+   68 |   }, [teamId]);
+   69 |
+>  70 |   const loadTeamData = async () => {
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  71 |     try {
+      | ^^^^^^^^^
+>  72 |       const {
+      …
+      | ^^^^^^^^^
+> 101 |     }
+      | ^^^^^^^^^
+> 102 |   };
+      | ^^^^^ `loadTeamData` is declared here
+  103 |
+  104 |   const loadMessages = async () => {
+  105 |     try {  react-hooks/immutability
+   68:6   warning  React Hook React.useEffect has a missing dependency: 'loadTeamData'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/exhaustive-deps
+  165:41  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  178:60  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  230:37  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/components/events/event-card.tsx
+  3:35  warning  'Tag' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/events/event-map-client.tsx
+  26:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/components/matches/connection-animation.tsx
+  11:8  warning  'Lottie' is defined but never used                            @typescript-eslint/no-unused-vars
+  19:7  warning  'connectionAnimationData' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/matches/match-card-stack.tsx
+   75:16  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  178:3   warning  'onToggleCompatibility' is defined but never used                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  211:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/Users/abdulsamad/Downloads/Hackmate/components/matches/match-radar.tsx
+  124:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  173:17  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+
+/Users/abdulsamad/Downloads/Hackmate/components/teams/activity-feed.tsx
+   33:29  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  101:3   warning  'teamId' is defined but never used        @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/teams/file-browser.tsx
+   17:3   warning  'Filter' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+   44:45  warning  Image elements must have an alt prop, either with meaningful text, or an empty string for decorative images  jsx-a11y/alt-text
+   60:31  warning  'teamId' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+  168:3   warning  'onDelete' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/teams/task-board.tsx
+   78:29  warning  'teamId' is defined but never used                      @typescript-eslint/no-unused-vars
+   80:10  warning  'selectedStatus' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   80:26  warning  'setSelectedStatus' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  197:3   warning  'onUpdate' is defined but never used                    @typescript-eslint/no-unused-vars
+  198:3   warning  'onDelete' is defined but never used                    @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/teams/team-card.tsx
+   4:10  warning  'motion' is defined but never used          @typescript-eslint/no-unused-vars
+   5:10  warning  'Users' is defined but never used           @typescript-eslint/no-unused-vars
+  29:3   warning  'id' is defined but never used              @typescript-eslint/no-unused-vars
+  39:9   warning  'owner' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/teams/team-chat.tsx
+   5:34  warning  'MoreVertical' is defined but never used  @typescript-eslint/no-unused-vars
+  28:3   warning  'teamId' is defined but never used        @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/connection-animation.tsx
+  7:10  warning  'connectionLine' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/glass-card.tsx
+  6:10  warning  'fadeIn' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/lottie-animation.tsx
+  80:9  warning  'searchingData' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/pulse-notification.tsx
+  5:18  warning  'Users' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/theme-toggle.tsx
+   22:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/theme-toggle.tsx:22:5
+  20 |   // Prevent hydration mismatch
+  21 |   React.useEffect(() => {
+> 22 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  23 |     const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' | null;
+  24 |     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  25 |     const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');  react-hooks/set-state-in-effect
+   91:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/theme-toggle.tsx:91:5
+  89 |
+  90 |   React.useEffect(() => {
+> 91 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  92 |     const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' | null;
+  93 |     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  94 |     const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');                                  react-hooks/set-state-in-effect
+  161:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/theme-toggle.tsx:161:5
+  159 |
+  160 |   React.useEffect(() => {
+> 161 |     setMounted(true);
+      |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  162 |     const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' | null;
+  163 |     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  164 |     const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');                          react-hooks/set-state-in-effect
+
+/Users/abdulsamad/Downloads/Hackmate/components/ui/typewriter.tsx
+  5:10  warning  'typewriterContainer' is defined but never used  @typescript-eslint/no-unused-vars
+  5:31  warning  'typewriterChar' is defined but never used       @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/coverage/lcov-report/block-navigation.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+/Users/abdulsamad/Downloads/Hackmate/jest.setup.ts
+   8:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  12:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  18:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  27:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/__tests__/api-error.test.ts
+  120:21  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+/Users/abdulsamad/Downloads/Hackmate/lib/__tests__/auth-helpers.test.ts
+  14:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  17:30  error  A `require()` style import is forbidden   @typescript-eslint/no-require-imports
+
+/Users/abdulsamad/Downloads/Hackmate/lib/__tests__/notifications.test.ts
+  28:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  31:24  error  A `require()` style import is forbidden   @typescript-eslint/no-require-imports
+
+/Users/abdulsamad/Downloads/Hackmate/lib/api-error.ts
+  52:70  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/embeddings.ts
+  129:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  129:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  206:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  223:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  260:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  324:27  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  325:76  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  344:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  535:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/matching.ts
+  14:29  warning  'generateEmbedding' is defined but never used    @typescript-eslint/no-unused-vars
+  14:48  warning  'generateProfileText' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/lib/notifications.ts
+  22:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/prisma.ts
+  20:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/rate-limit.ts
+   99:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  102:49  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  132:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  135:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  138:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  141:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  144:53  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/redis.ts
+   52:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  150:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  172:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  193:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  207:69  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  237:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  251:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  287:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  301:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/sanitize.ts
+  109:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/security-headers.ts
+  70:9  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/storage.ts
+   70:15  warning  'data' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  139:14  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  335:22  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/lib/websocket.ts
+   15:30  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+   21:9   error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  158:14  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  225:6   warning  React Hook React.useEffect has a missing dependency: 'ws'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  232:56  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  233:50  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  234:60  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  241:33  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  244:30  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  247:27  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  248:46  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  258:32  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+  265:6   warning  React Hook React.useEffect has a missing dependency: 'ws'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  271:22  error    Unexpected any. Specify a different type                                                                     @typescript-eslint/no-explicit-any
+
+/Users/abdulsamad/Downloads/Hackmate/middleware.ts
+  18:48  warning  'options' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/prisma/seed.ts
+  235:9  warning  'team2' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/scripts/generate-embeddings.ts
+  92:9  warning  'processed' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/sentry.client.config.ts
+  51:21  warning  'hint' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/abdulsamad/Downloads/Hackmate/sentry.server.config.ts
+  35:21  warning  'hint' is defined but never used  @typescript-eslint/no-unused-vars
+  64:16  warning  'e' is defined but never used     @typescript-eslint/no-unused-vars
+
+✖ 187 problems (103 errors, 84 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

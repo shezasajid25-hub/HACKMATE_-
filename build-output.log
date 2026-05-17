@@ -1,0 +1,95 @@
+
+> hackmate@0.1.0 build
+> next build
+
+▲ Next.js 16.2.6 (Turbopack)
+- Environments: .env.local, .env
+- Experiments (use with caution):
+  · optimizePackageImports
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+(node:97925) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✓ Compiled successfully in 5.1s
+  Running TypeScript ...
+  Finished TypeScript in 6.5s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/35) ...
+  Generating static pages using 7 workers (8/35) 
+  Generating static pages using 7 workers (17/35) 
+  Generating static pages using 7 workers (26/35) 
+✓ Generating static pages using 7 workers (35/35) in 271ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/session
+├ ƒ /api/auth/signin
+├ ƒ /api/auth/signup
+├ ƒ /api/cron/cleanup-expired-matches
+├ ƒ /api/cron/update-embeddings
+├ ƒ /api/embeddings/generate
+├ ƒ /api/events
+├ ƒ /api/events/[eventId]
+├ ƒ /api/events/[eventId]/register
+├ ƒ /api/events/nearby
+├ ƒ /api/health
+├ ƒ /api/matches
+├ ƒ /api/matches/[matchId]
+├ ƒ /api/matches/analytics
+├ ƒ /api/matches/form-team
+├ ƒ /api/matches/history
+├ ƒ /api/notifications
+├ ƒ /api/notifications/[notificationId]
+├ ƒ /api/organizations
+├ ƒ /api/organizations/[organizationId]
+├ ƒ /api/organizations/[organizationId]/emails
+├ ƒ /api/organizations/[organizationId]/emails/[emailId]
+├ ƒ /api/projects
+├ ƒ /api/projects/[projectId]
+├ ƒ /api/projects/[projectId]/comments
+├ ƒ /api/projects/[projectId]/comments/[commentId]
+├ ƒ /api/projects/[projectId]/like
+├ ƒ /api/projects/upload
+├ ƒ /api/teams
+├ ƒ /api/teams/[teamId]
+├ ƒ /api/teams/[teamId]/activity
+├ ƒ /api/teams/[teamId]/files
+├ ƒ /api/teams/[teamId]/invitations
+├ ƒ /api/teams/[teamId]/invitations/[invitationId]
+├ ƒ /api/teams/[teamId]/join
+├ ƒ /api/teams/[teamId]/members
+├ ƒ /api/teams/[teamId]/members/[userId]
+├ ƒ /api/teams/[teamId]/messages
+├ ƒ /api/teams/[teamId]/tasks
+├ ƒ /api/teams/[teamId]/tasks/[taskId]
+├ ƒ /api/users
+├ ƒ /api/users/[userId]
+├ ƒ /api/users/[userId]/skills
+├ ƒ /auth/callback
+├ ƒ /auth/signout
+├ ○ /dashboard
+├ ○ /design-system
+├ ○ /events
+├ ƒ /events/[eventId]
+├ ƒ /login
+├ ○ /matches
+├ ○ /organizations
+├ ○ /organizations/create
+├ ○ /organizations/dashboard
+├ ƒ /organizations/login
+├ ƒ /organizations/signup
+├ ○ /profile
+├ ○ /projects
+├ ƒ /projects/[projectId]
+├ ƒ /signup
+└ ƒ /teams/[teamId]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
